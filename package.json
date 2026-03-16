@@ -1,0 +1,31 @@
+{
+  "name": "sewaprabaha",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SewaPrabaha — Nepali service marketplace connecting providers with diaspora clients globally",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently --names BE,FE --prefix-colors cyan,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    
+    "build": "npm run build --workspace=frontend",
+    "build:all": "npm run build --workspaces --if-present",
+    "db:migrate": "npm run migrate --workspace=backend",
+    "db:seed": "npm run seed --workspace=backend",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "clean": "rm -rf node_modules backend/node_modules frontend/node_modules mobile/node_modules shared/node_modules"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

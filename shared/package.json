@@ -1,0 +1,8 @@
+{
+  "name": "@sewaprabaha/shared",
+  "version": "1.0.0",
+  "description": "Shared constants, types, and utilities across all SewaPrabaha packages",
+  "main": "index.js",
+  "scripts": {},
+  "private": true
+}
